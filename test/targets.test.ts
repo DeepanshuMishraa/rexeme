@@ -18,6 +18,7 @@ import { Fish } from "../src/targets/Fish.ts"
 import { JetBrains } from "../src/targets/JetBrains.ts"
 import { Starship } from "../src/targets/Starship.ts"
 import { Ghostty } from "../src/targets/Ghostty.ts"
+import { Neovim } from "../src/targets/Neovim.ts"
 import { Vim } from "../src/targets/Vim.ts"
 import { VsCode } from "../src/targets/VsCode.ts"
 import { Zed } from "../src/targets/Zed.ts"
@@ -146,6 +147,14 @@ describe("renderers", () => {
     expect(vim).toContain("hi Normal guifg=#e0e0e0 guibg=#101418")
     expect(vim).not.toContain("@")
     expect(Option.isSome(Option.fromNullishOr(/hi! link \w+ \w+/.exec(vim)))).toBe(true)
+  })
+
+  it("Neovim keeps Snacks picker groups readable", () => {
+    const groups = new Map(Neovim.highlights(palette))
+    expect(groups.get("NonText")).toEqual({ fg: palette.muted })
+    expect(groups.get("Conceal")).toEqual({ fg: palette.muted })
+    expect(groups.get("SnacksPickerListCursorLine")).toEqual({ link: "PmenuSel" })
+    expect(groups.get("SnacksPickerPreviewCursorLine")).toEqual({ bg: palette.surface1 })
   })
 })
 
