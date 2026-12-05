@@ -12,7 +12,7 @@ import { Sync } from "./Sync.ts"
 import { Upgrade } from "./Upgrade.ts"
 import { Watch } from "./Watch.ts"
 
-const VERSION = "0.2.0"
+const VERSION = "0.2.1"
 
 /** Prints an expected failure as plain text and exits 1, instead of a stack trace. */
 const reportFailure = <A, E extends { readonly message: string }, R>(effect: Effect.Effect<A, E, R>) =>
